@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Archivos internos del sitio, no son páginas
+Disallow: /scripts/
+Disallow: /styles/
+
+Sitemap: https://www.bistrea.co/sitemap.xml

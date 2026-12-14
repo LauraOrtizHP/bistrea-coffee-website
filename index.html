@@ -329,7 +329,7 @@
                     <div class="grid grid-cols-2 md:grid-cols-3 gap-4 auto-rows-[200px]">
                         <div v-for="(img, index) in galleryImages" :key="index"
                              :class="['rounded-lg bg-gray-200 gallery-frame cursor-pointer overflow-hidden', img.span]">
-                            <img :src="img.url" :srcset="img.srcset" :sizes="img.sizes" :alt="'Momentos Bistrea ' + (index + 1)" class="w-full h-full object-cover" loading="lazy" decoding="async">
+                            <img :src="img.url" :srcset="img.srcset" :sizes="img.sizes" :alt="img.alt" class="w-full h-full object-cover" loading="lazy" decoding="async">
                         </div>
                     </div>
                 </div>
@@ -459,12 +459,12 @@
 
                 // Imágenes de la Galería (Simetría 6 elementos)
                 const galleryImages = ref([
-                    { url: 'assets/images/galeria-1.webp', srcset: 'assets/images/galeria-1-1600.webp 1600w, assets/images/galeria-1-800.webp 800w, assets/images/galeria-1-480.webp 480w', sizes: '(max-width:767px) 100vw, 66vw', span: 'col-span-2 row-span-2' },
-                    { url: 'assets/images/galeria-2.webp', srcset: 'assets/images/galeria-2-800.webp 800w, assets/images/galeria-2-480.webp 480w', sizes: '(max-width:767px) 50vw, 33vw', span: 'col-span-1 row-span-1' },
-                    { url: 'assets/images/galeria-3.webp', srcset: 'assets/images/galeria-3-800.webp 800w, assets/images/galeria-3-480.webp 480w', sizes: '(max-width:767px) 50vw, 33vw', span: 'col-span-1 row-span-1' },
-                    { url: 'assets/images/galeria-4.webp', srcset: 'assets/images/galeria-4-800.webp 800w, assets/images/galeria-4-480.webp 480w', sizes: '(max-width:767px) 50vw, 33vw', span: 'col-span-1 row-span-1' },
-                    { url: 'assets/images/galeria-5.webp', srcset: 'assets/images/galeria-5-800.webp 800w, assets/images/galeria-5-480.webp 480w', sizes: '(max-width:767px) 50vw, 33vw', span: 'col-span-1 row-span-1' },
-                    { url: 'assets/images/galeria-6.webp', srcset: 'assets/images/galeria-6-800.webp 800w, assets/images/galeria-6-480.webp 480w', sizes: '(max-width:767px) 100vw, 33vw', span: 'col-span-2 md:col-span-1 row-span-1' }
+                    { url: 'assets/images/galeria-1.webp', alt: 'Café molido, granos de café, portafiltros y un cappuccino con latte art sobre tablas de madera', srcset: 'assets/images/galeria-1-1600.webp 1600w, assets/images/galeria-1-800.webp 800w, assets/images/galeria-1-480.webp 480w', sizes: '(max-width:767px) 100vw, 66vw', span: 'col-span-2 row-span-2' },
+                    { url: 'assets/images/galeria-2.webp', alt: 'Brindis con bebidas frutales durante un brunch', srcset: 'assets/images/galeria-2-800.webp 800w, assets/images/galeria-2-480.webp 480w', sizes: '(max-width:767px) 50vw, 33vw', span: 'col-span-1 row-span-1' },
+                    { url: 'assets/images/galeria-3.webp', alt: 'Taza de espresso servida sobre un plato de cerámica', srcset: 'assets/images/galeria-3-800.webp 800w, assets/images/galeria-3-480.webp 480w', sizes: '(max-width:767px) 50vw, 33vw', span: 'col-span-1 row-span-1' },
+                    { url: 'assets/images/galeria-4.webp', alt: 'Portafiltros con café molido, granos de café y un latte con arte en la espuma', srcset: 'assets/images/galeria-4-800.webp 800w, assets/images/galeria-4-480.webp 480w', sizes: '(max-width:767px) 50vw, 33vw', span: 'col-span-1 row-span-1' },
+                    { url: 'assets/images/galeria-5.webp', alt: 'Brindis con cappuccinos con latte art y un café frío', srcset: 'assets/images/galeria-5-800.webp 800w, assets/images/galeria-5-480.webp 480w', sizes: '(max-width:767px) 50vw, 33vw', span: 'col-span-1 row-span-1' },
+                    { url: 'assets/images/galeria-6.webp', alt: 'Máquina de espresso con una jarra de leche lista para vaporizar', srcset: 'assets/images/galeria-6-800.webp 800w, assets/images/galeria-6-480.webp 480w', sizes: '(max-width:767px) 100vw, 33vw', span: 'col-span-2 md:col-span-1 row-span-1' }
                 ]);
 
                 // Manejo de Scroll para el Navbar
