@@ -28,3 +28,21 @@ Recommended follow-up
 - Review generated files and commit them to the repository (or upload to your CDN).
 - Adjust `SIZES` or `QUALITY` in the script if needed.
 - If you prefer Node.js-based tooling with `sharp`, I can provide that instead.
+
+---
+
+build-css.sh — Estilos (Tailwind compilado)
+
+El sitio ya no usa el CDN de Tailwind; carga `assets/css/site.css`, que solo
+contiene las clases que usan `index.html` y `tratamientodedatos/index.html`.
+
+**Cada vez que agregues o cambies clases en esos HTML**, regenera el CSS desde
+la raíz del repo (requiere Node.js):
+
+```bash
+./scripts/build-css.sh
+```
+
+La configuración (colores y tipografías de Bistrea) está en
+`styles/tailwind.config.js`. Si olvidas regenerarlo, las clases nuevas no
+tendrán estilo en el sitio.

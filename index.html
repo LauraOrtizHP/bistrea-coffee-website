@@ -12,8 +12,7 @@
     <link rel="preload" as="image" href="assets/images/hero.webp">
     
     <!-- Librerías Externas (CDN) -->
-    <script src="https://unpkg.com/vue@3/dist/vue.global.js" defer></script>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/vue@3.5.47/dist/vue.global.prod.js" defer></script>
     <script src="https://unpkg.com/lucide@1.91.0" defer></script>
     
     <!-- Tipografías: Inter (Cuerpo) y Playfair Display (Títulos) -->
@@ -21,31 +20,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
-    <!-- Configuración Personalizada de Tailwind -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        bistrea: {
-                            cream: '#F9F5F0',      // Fondo crema
-                            brown: '#4A3B32',      // Café oscuro
-                            gold: '#D4AF37',       // Dorado
-                            orange: '#D97746',     // Naranja marca
-                            light: '#FFFDF9'       // Blanco cálido
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                    },
-                    boxShadow: {
-                        'golden-glow': '0 0 15px rgba(212, 175, 55, 0.4)',
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Estilos Tailwind compilados (ver scripts/build-css.sh) -->
+    <link rel="stylesheet" href="assets/css/site.css">
 
     <!-- Estilos CSS Personalizados -->
     <style>
@@ -90,8 +66,9 @@
                     </div>
 
                     <!-- Botón Menú Móvil -->
-                   <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden focus:outline-none transition-colors duration-300" :class="isScrolled ? 'text-bistrea-brown' : 'text-bistrea-light'" aria-label="Toggle mobile menu">
-                        <i data-lucide="menu" class="w-8 h-8"></i>
+                   <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden p-1.5 -mr-1.5 focus:outline-none transition-colors duration-300" :class="isScrolled || mobileMenuOpen ? 'text-bistrea-brown' : 'text-bistrea-light'" :aria-label="mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'" :aria-expanded="mobileMenuOpen">
+                        <svg v-if="!mobileMenuOpen" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                        <svg v-else class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
                     </button>
                 </div>
 
@@ -108,7 +85,7 @@
             </nav>
 
             <!-- 2. SECCIÓN HERO (PORTADA) -->
-            <section id="inicio" class="relative h-screen flex items-center justify-center overflow-hidden">
+            <section id="inicio" class="relative h-screen supports-[height:100svh]:h-[100svh] flex items-center justify-center overflow-hidden">
                 <div class="absolute inset-0 z-0">
                     <img src="assets/images/hero.webp"
                          srcset="assets/images/hero-1600.webp 1600w, assets/images/hero-800.webp 800w, assets/images/hero-480.webp 480w"
@@ -233,8 +210,8 @@
                             <ul class="space-y-6">
                                 <li v-for="item in menu.brunch" :key="item.name" class="flex justify-between items-baseline group">
                                     <div class="flex-1">
-                                        <h4 class="font-bold text-lg group-hover:text-bistrea-orange transition-colors">{{ item.name }}<span v-if="item.tag" class="ml-2 align-middle text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-bistrea-orange/20 text-bistrea-orange">{{ item.tag }}</span></h4>
-                                        <p class="text-sm text-white/60 font-light">{{ item.desc }}</p>
+                                        <h4 class="font-bold text-lg group-hover:text-bistrea-orange transition-colors">{{ item.name }}<span v-if="item.tag" class="ml-2 align-middle text-[11px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-bistrea-orange/20 text-bistrea-orange">{{ item.tag }}</span></h4>
+                                        <p class="text-sm text-white/75">{{ item.desc }}</p>
                                     </div>
                                     <span class="text-bistrea-orange font-bold ml-4">{{ item.price }}</span>
                                 </li>
@@ -246,8 +223,8 @@
                             <ul class="space-y-6">
                                 <li v-for="item in menu.coffee" :key="item.name" class="flex justify-between items-baseline group">
                                     <div class="flex-1">
-                                        <h4 class="font-bold text-lg group-hover:text-bistrea-orange transition-colors">{{ item.name }}<span v-if="item.tag" class="ml-2 align-middle text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-bistrea-orange/20 text-bistrea-orange">{{ item.tag }}</span></h4>
-                                        <p class="text-sm text-white/60 font-light">{{ item.desc }}</p>
+                                        <h4 class="font-bold text-lg group-hover:text-bistrea-orange transition-colors">{{ item.name }}<span v-if="item.tag" class="ml-2 align-middle text-[11px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-bistrea-orange/20 text-bistrea-orange">{{ item.tag }}</span></h4>
+                                        <p class="text-sm text-white/75">{{ item.desc }}</p>
                                     </div>
                                     <span class="text-bistrea-orange font-bold ml-4">{{ item.price }}</span>
                                 </li>
@@ -274,7 +251,7 @@
                     <div class="grid grid-cols-2 md:grid-cols-3 gap-4 auto-rows-[200px]">
                         <div v-for="(img, index) in galleryImages" :key="index"
                              :class="['rounded-lg bg-gray-200 gallery-frame cursor-pointer overflow-hidden', img.span]">
-                            <img :src="img.url" :srcset="img.srcset" sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 33vw" :alt="'Momentos Bistrea ' + (index + 1)" class="w-full h-full object-cover" loading="lazy" decoding="async">
+                            <img :src="img.url" :srcset="img.srcset" :sizes="img.sizes" :alt="'Momentos Bistrea ' + (index + 1)" class="w-full h-full object-cover" loading="lazy" decoding="async">
                         </div>
                     </div>
                 </div>
@@ -326,7 +303,7 @@
                 <!-- Mapa Interactivo -->
                 <div class="w-full md:w-2/3 bg-gray-300 h-[400px] md:h-full relative">
                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.237243285759!2d-75.60269822423984!3d6.232422526435794!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e442994e6366539%3A0xc3b5387431e7f074!2sCl.%2032E%20%2380-75%2C%20Medell%C3%ADn%2C%20Bel%C3%A9n%2C%20Medell%C3%ADn%2C%20Antioquia!5e0!3m2!1ses!2sco!4v1709230000000!5m2!1ses!2sco" 
-                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" class="absolute inset-0 grayscale hover:grayscale-0 transition-all duration-500" title="Mapa interactivo de ubicación">
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" class="absolute inset-0 md:grayscale md:hover:grayscale-0 transition-all duration-500" title="Mapa interactivo de ubicación">
                    </iframe>
                 </div>
             </section>
@@ -403,12 +380,12 @@
 
                 // Imágenes de la Galería (Simetría 6 elementos)
                 const galleryImages = ref([
-                    { url: 'assets/images/galeria-1.webp', srcset: 'assets/images/galeria-1-1600.webp 1600w, assets/images/galeria-1-800.webp 800w, assets/images/galeria-1-480.webp 480w', span: 'col-span-2 row-span-2' },
-                    { url: 'assets/images/galeria-2.webp', srcset: 'assets/images/galeria-2-800.webp 800w, assets/images/galeria-2-480.webp 480w', span: 'col-span-1 row-span-1' },
-                    { url: 'assets/images/galeria-3.webp', srcset: 'assets/images/galeria-3-800.webp 800w, assets/images/galeria-3-480.webp 480w', span: 'col-span-1 row-span-1' },
-                    { url: 'assets/images/galeria-4.webp', srcset: 'assets/images/galeria-4-800.webp 800w, assets/images/galeria-4-480.webp 480w', span: 'col-span-1 row-span-1' },
-                    { url: 'assets/images/galeria-5.webp', srcset: 'assets/images/galeria-5-800.webp 800w, assets/images/galeria-5-480.webp 480w', span: 'col-span-1 row-span-1' },
-                    { url: 'assets/images/galeria-6.webp', srcset: 'assets/images/galeria-6-800.webp 800w, assets/images/galeria-6-480.webp 480w', span: 'col-span-2 md:col-span-1 row-span-1' }
+                    { url: 'assets/images/galeria-1.webp', srcset: 'assets/images/galeria-1-1600.webp 1600w, assets/images/galeria-1-800.webp 800w, assets/images/galeria-1-480.webp 480w', sizes: '(max-width:767px) 100vw, 66vw', span: 'col-span-2 row-span-2' },
+                    { url: 'assets/images/galeria-2.webp', srcset: 'assets/images/galeria-2-800.webp 800w, assets/images/galeria-2-480.webp 480w', sizes: '(max-width:767px) 50vw, 33vw', span: 'col-span-1 row-span-1' },
+                    { url: 'assets/images/galeria-3.webp', srcset: 'assets/images/galeria-3-800.webp 800w, assets/images/galeria-3-480.webp 480w', sizes: '(max-width:767px) 50vw, 33vw', span: 'col-span-1 row-span-1' },
+                    { url: 'assets/images/galeria-4.webp', srcset: 'assets/images/galeria-4-800.webp 800w, assets/images/galeria-4-480.webp 480w', sizes: '(max-width:767px) 50vw, 33vw', span: 'col-span-1 row-span-1' },
+                    { url: 'assets/images/galeria-5.webp', srcset: 'assets/images/galeria-5-800.webp 800w, assets/images/galeria-5-480.webp 480w', sizes: '(max-width:767px) 50vw, 33vw', span: 'col-span-1 row-span-1' },
+                    { url: 'assets/images/galeria-6.webp', srcset: 'assets/images/galeria-6-800.webp 800w, assets/images/galeria-6-480.webp 480w', sizes: '(max-width:767px) 100vw, 33vw', span: 'col-span-2 md:col-span-1 row-span-1' }
                 ]);
 
                 // Manejo de Scroll para el Navbar
