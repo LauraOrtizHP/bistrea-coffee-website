@@ -232,7 +232,7 @@
                             <ul class="space-y-6">
                                 <li v-for="item in menu.brunch" :key="item.name" class="flex justify-between items-baseline group">
                                     <div class="flex-1">
-                                        <h4 class="font-bold text-lg group-hover:text-bistrea-orange transition-colors">{{ item.name }}</h4>
+                                        <h4 class="font-bold text-lg group-hover:text-bistrea-orange transition-colors">{{ item.name }}<span v-if="item.tag" class="ml-2 align-middle text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-bistrea-orange/20 text-bistrea-orange">{{ item.tag }}</span></h4>
                                         <p class="text-sm text-white/60 font-light">{{ item.desc }}</p>
                                     </div>
                                     <span class="text-bistrea-orange font-bold ml-4">{{ item.price }}</span>
@@ -245,7 +245,7 @@
                             <ul class="space-y-6">
                                 <li v-for="item in menu.coffee" :key="item.name" class="flex justify-between items-baseline group">
                                     <div class="flex-1">
-                                        <h4 class="font-bold text-lg group-hover:text-bistrea-orange transition-colors">{{ item.name }}</h4>
+                                        <h4 class="font-bold text-lg group-hover:text-bistrea-orange transition-colors">{{ item.name }}<span v-if="item.tag" class="ml-2 align-middle text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-bistrea-orange/20 text-bistrea-orange">{{ item.tag }}</span></h4>
                                         <p class="text-sm text-white/60 font-light">{{ item.desc }}</p>
                                     </div>
                                     <span class="text-bistrea-orange font-bold ml-4">{{ item.price }}</span>
@@ -370,16 +370,22 @@
                 // Datos del Menú
                 const menu = ref({
                     brunch: [
-                        { name: "Cocotte Bistrea", desc: "2 huevos horneados enteros, salsa napolitana, parmesano, albahaca, jamón serrano, aguacate y pan brioche", price: "$33.000" },
-                        { name: "Prensado Chicken", desc: "Recomendado de la casa, croissant de queso, pollo desmechado, aguacate y mas", price: "$28.000" },
-                        { name: "Bowl de Frutas", desc: "Yogurt griego, acai, granola, chía, nuez pecán, arándanos, fresa, kiwi, banano", price: "$25.000" },
-                        { name: "Huevos Estrellados", desc: "Huevos, tocineta, pan brioche, tomates cherry, mermelada de la casa", price: "$18.000" }
+                        { name: "Cocotte Bistrea", desc: "2 huevos horneados en salsa napolitana con parmesano, albahaca, jamón serrano, aguacate y 2 tajadas de pan brioche", price: "$36.000", tag: "Favorito" },
+                        { name: "Prensado Chicken", desc: "Croissant prensado con dip de cebollín, mozzarella, pollo desmechado salteado con pesto, aguacate, tomate cherry y reducción de balsámico", price: "$31.000", tag: "De la casa" },
+                        { name: "Waffle de Maduro", desc: "Maduro con queso, lonjas de aguacate, 2 tocinetas y huevo al gusto, bañado con suero costeño", price: "$28.000" },
+                        { name: "Pancakes de Avena y Banano", desc: "4 pancakes con fresas y arándanos, unidos con mantequilla de maní y bañados en miel y jarabe de frutos rojos", price: "$28.000" },
+                        { name: "Tostada Francesa Pie de Manzana", desc: "Pan brioche en remojo dulce acanelado, relleno de yogurt griego, manzanas caramelizadas, almendras y helado de vainilla", price: "$30.000" },
+                        { name: "Huevos Estrellados", desc: "2 huevos fritos, 3 tocinetas, pan brioche, tomates cherry y mermelada de mora de la casa", price: "$23.000" },
+                        { name: "Hamburguesa Desmechada Deluxe", desc: "Carne desmechada, cebolla caramelizada, tocineta, quesos cheddar y mozzarella, aguacate y BBQ de ron de la casa", price: "$38.000" }
                     ],
                     coffee: [
-                        { name: "Affogato", desc: "Espresso doble sobre bola de helado de vainilla", price: "$14.000" },
-                        { name: "Cappuccino", desc: "Espresso y leche texturizada", price: "$9.000" },
-                        { name: "Infusión de Flores", desc: "Exóticas, mix de primavera o mariposa azul", price: "$12.000" },
-                        { name: "Croissant de Almendras", desc: "Horneado diario, relleno de crema de almendras", price: "$12.000" }
+                        { name: "Cappuccino", desc: "Espresso con leche texturizada y espuma cremosa", price: "$10.000" },
+                        { name: "Chemex", desc: "Café de filtrado lento, limpio y aromático. Versión especial para 2 tazas: $22.000", price: "$16.000", tag: "Elección del barista" },
+                        { name: "Cold Brew Naranja", desc: "Café extraído en frío con un toque cítrico de naranja", price: "$15.000" },
+                        { name: "Affogato", desc: "Espresso caliente y aromático con helado de vainilla", price: "$15.000", tag: "Favorito" },
+                        { name: "Infusión de Flores", desc: "Exóticas, mix de primavera o mariposa azul", price: "$13.000" },
+                        { name: "Croissant 3 Quesos", desc: "Hojaldrado y dorado, el compañero perfecto de tu café", price: "$10.000" },
+                        { name: "Brownie con Helado", desc: "Brownie de chocolate acompañado de helado", price: "$17.000" }
                     ]
                 });
 
