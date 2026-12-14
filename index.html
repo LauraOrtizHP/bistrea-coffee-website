@@ -101,6 +101,7 @@
                         <a @click="mobileMenuOpen = false" href="#inicio" class="block text-bistrea-brown">Inicio</a>
                         <a @click="mobileMenuOpen = false" href="#nosotros" class="block text-bistrea-brown">Nosotros</a>
                         <a @click="mobileMenuOpen = false" href="#menu" class="block text-bistrea-brown">Menú</a>
+                        <a @click="mobileMenuOpen = false" href="#galeria" class="block text-bistrea-brown">Galería</a>
                         <a @click="mobileMenuOpen = false" href="#ubicacion" class="block text-bistrea-brown">Ubicación</a>
                     </div>
                 </div>
@@ -402,12 +403,12 @@
 
                 // Imágenes de la Galería (Simetría 6 elementos)
                 const galleryImages = ref([
-                    { url: 'assets/images/galeria-1.webp', srcset: 'assets/images/galeria-1-1600.webp 1600w, assets/images/galeria-1-800.webp 800w, assets/images/galeria-1-480.webp 480w', span: 'col-span-2 row-span-2 md:h-full h-64' },
+                    { url: 'assets/images/galeria-1.webp', srcset: 'assets/images/galeria-1-1600.webp 1600w, assets/images/galeria-1-800.webp 800w, assets/images/galeria-1-480.webp 480w', span: 'col-span-2 row-span-2' },
                     { url: 'assets/images/galeria-2.webp', srcset: 'assets/images/galeria-2-800.webp 800w, assets/images/galeria-2-480.webp 480w', span: 'col-span-1 row-span-1' },
                     { url: 'assets/images/galeria-3.webp', srcset: 'assets/images/galeria-3-800.webp 800w, assets/images/galeria-3-480.webp 480w', span: 'col-span-1 row-span-1' },
                     { url: 'assets/images/galeria-4.webp', srcset: 'assets/images/galeria-4-800.webp 800w, assets/images/galeria-4-480.webp 480w', span: 'col-span-1 row-span-1' },
                     { url: 'assets/images/galeria-5.webp', srcset: 'assets/images/galeria-5-800.webp 800w, assets/images/galeria-5-480.webp 480w', span: 'col-span-1 row-span-1' },
-                    { url: 'assets/images/galeria-6.webp', srcset: 'assets/images/galeria-6-800.webp 800w, assets/images/galeria-6-480.webp 480w', span: 'col-span-1 row-span-1' }
+                    { url: 'assets/images/galeria-6.webp', srcset: 'assets/images/galeria-6-800.webp 800w, assets/images/galeria-6-480.webp 480w', span: 'col-span-2 md:col-span-1 row-span-1' }
                 ]);
 
                 // Manejo de Scroll para el Navbar
