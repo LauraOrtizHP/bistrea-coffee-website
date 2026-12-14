@@ -14,7 +14,7 @@
     <!-- Librerías Externas (CDN) -->
     <script src="https://unpkg.com/vue@3/dist/vue.global.js" defer></script>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script src="https://unpkg.com/lucide@1.91.0" defer></script>
     
     <!-- Tipografías: Inter (Cuerpo) y Playfair Display (Títulos) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -305,10 +305,21 @@
                             <i data-lucide="phone" class="w-6 h-6 text-bistrea-orange mt-1"></i>
                             <div>
                                 <h3 class="font-bold text-lg">Contacto</h3>
-                                <p class="text-white/70">+57 312 4791563</p>
-                                <p class="text-white/70">cafebistrea25@gmail.com</p>
+                                <a href="tel:+573124791563" class="block py-1 text-white/70 hover:text-bistrea-orange underline-offset-4 hover:underline">+57 312 4791563</a>
+                                <a href="mailto:cafebistrea25@gmail.com" class="block py-1 text-white/70 hover:text-bistrea-orange underline-offset-4 hover:underline">cafebistrea25@gmail.com</a>
                             </div>
                         </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-1 gap-3 mt-10">
+                        <a href="https://wa.me/573124791563" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 min-h-[48px] px-4 rounded bg-bistrea-orange text-white font-bold hover:bg-white hover:text-bistrea-orange transition-colors">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i> WhatsApp
+                        </a>
+                        <a href="tel:+573124791563" class="flex items-center justify-center gap-2 min-h-[48px] px-4 rounded border-2 border-bistrea-orange text-bistrea-orange font-bold hover:bg-bistrea-orange hover:text-white transition-colors">
+                            <i data-lucide="phone" class="w-5 h-5"></i> Llamar
+                        </a>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=Cl.+32E+%2380-75,+Bel%C3%A9n,+Medell%C3%ADn,+Antioquia" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 min-h-[48px] px-4 rounded border-2 border-bistrea-orange text-bistrea-orange font-bold hover:bg-bistrea-orange hover:text-white transition-colors">
+                            <i data-lucide="navigation" class="w-5 h-5"></i> Cómo llegar
+                        </a>
                     </div>
                 </div>
                 <!-- Mapa Interactivo -->
@@ -320,12 +331,12 @@
             </section>
 
             <!-- FOOTER -->
-            <footer class="bg-[#2D241E] text-white/40 py-8 text-center text-sm">
+            <footer class="bg-[#2D241E] text-white/40 pt-8 pb-24 md:pb-8 text-center text-sm">
                 <div class="container mx-auto px-4">
                     <p>&copy; {{ new Date().getFullYear() }} Bistrea Coffee & Brunch. Todos los derechos reservados.</p>
                     <div class="flex justify-center space-x-4 mt-4">
-                        <a href="https://www.instagram.com/bistreacoffeebrunch/" target="_blank" aria-label="Instagram de Bistrea Coffee & Brunch" class="hover:text-bistrea-orange transition-colors">
-                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        <a href="https://www.instagram.com/bistreacoffeebrunch/" target="_blank" rel="noopener" aria-label="Instagram de Bistrea Coffee & Brunch" class="inline-flex items-center justify-center w-11 h-11 hover:text-bistrea-orange transition-colors">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
                         </a>
                     </div>
                 </div>
@@ -347,12 +358,12 @@
             data-tally-emoji-animation="wave" 
             data-tally-auto-close="1000" 
             data-tally-custom-form-url="https://club.bistrea.co"
-            class="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-6 py-4 bg-bistrea-brown text-bistrea-cream rounded-full shadow-2xl hover:scale-105 hover:bg-bistrea-brown transition-all duration-300 border-2 border-bistrea-cream cursor-pointer group"
+            class="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 flex items-center gap-2 md:gap-3 px-4 py-2.5 md:px-6 md:py-4 bg-bistrea-brown text-bistrea-cream rounded-full shadow-2xl hover:scale-105 hover:bg-bistrea-brown transition-all duration-300 border-2 border-bistrea-cream cursor-pointer group"
         >
-            <span class="text-2xl group-hover:rotate-12 transition-transform">☕</span>
+            <span class="text-xl md:text-2xl group-hover:rotate-12 transition-transform">☕</span>
             <div class="flex flex-col items-start leading-tight">
-                <span class="font-bold text-xs text-bistrea-orange uppercase tracking-wider">Regalo de Bienvenida</span>
-                <span class="font-serif font-bold text-lg">¡Reclama tu Café!</span>
+                <span class="hidden md:block font-bold text-xs text-bistrea-orange uppercase tracking-wider">Regalo de Bienvenida</span>
+                <span class="font-serif font-bold text-sm md:text-lg">¡Reclama tu Café!</span>
             </div>
         </button>
     </div>
